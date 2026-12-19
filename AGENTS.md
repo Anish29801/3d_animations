@@ -1,0 +1,25 @@
+# Contribution guide
+
+This repository is a Next.js App Router application presenting **Gallery Studio** —
+22 continuously animated product galleries on a pure white (`#ffffff`) studio canvas.
+
+## Code ownership
+
+- `src/app/` owns routes, metadata, global CSS, and API route handlers (`GET /api/health`).
+- `src/components/gallery/` owns the showcase shell (`GalleryShowcase.tsx`), shared `Lightbox.tsx`, and the 7 core galleries.
+- `src/components/gallery/3d/` owns 9 3D motion galleries (`Helix`, `Tunnel`, `Cube`, `Flipbook`, `Wave`, `Wheel`, `Origami`, `CollidingBubbles`, `RisingBubbles`).
+- `src/components/gallery/editorial/` owns 3 editorial galleries (`Bento`, `Spotlight`, `ContactSheet`).
+- `src/components/gallery/interactive/` owns 3 mouse-interactive galleries (`Magnetic`, `SpotlightCursor`, `FisheyeDock`).
+- `src/data/gallery.ts` owns the 14 live CDN product images (`cdn.dummyjson.com`) and metadata for all 22 styles.
+- `src/types/` owns shared TypeScript contracts (`api.ts`, `gallery.ts`).
+- `src/utils/` owns reusable helpers (`axiosInstance.ts`).
+- `README.md` is the canonical setup and gallery catalog guide.
+- `ai_context/README.md` is the canonical short-form AI project context.
+
+## Change checklist
+
+1. Keep the pure white (`#ffffff`) studio canvas and crisp neutral UI styling consistent.
+2. Ensure every gallery respects `prefers-reduced-motion: reduce` and has keyboard-accessible controls.
+3. Keep mobile/tablet layouts free of horizontal page overflow down to `320px`.
+4. Update relevant `.md` docs when routes, gallery counts, dependencies, or assets change.
+5. Run `npm run lint`, `npx tsc --noEmit`, and `npm run build` before describing changes as verified.
