@@ -26,7 +26,24 @@ export type GalleryStyleId =
   // 3 New Mouse-Interactive
   | "magnetic"
   | "spotlight-cursor"
-  | "fisheye";
+  | "fisheye"
+  // 4 New Editorial
+  | "index"
+  | "frontpage"
+  | "splitflap"
+  | "zine"
+  // 7 New 3D
+  | "globe"
+  | "stack"
+  | "kinetic"
+  | "domino"
+  | "coaster"
+  | "fan"
+  | "diorama"
+  // 3 New Mouse-Interactive
+  | "ripple"
+  | "loupe"
+  | "constellation";
 
 export interface GalleryImage {
   id: number;

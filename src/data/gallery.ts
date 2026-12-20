@@ -169,7 +169,7 @@ export const GALLERY_CATEGORIES: { id: GalleryCategory; label: string }[] = [
 ];
 
 export const GALLERY_STYLES: GalleryStyleOption[] = [
-  // Editorial / Normal (6)
+  // Editorial / Normal (10)
   {
     id: "masonry",
     name: "Masonry Waterfall",
@@ -212,8 +212,36 @@ export const GALLERY_STYLES: GalleryStyleOption[] = [
     category: "editorial",
     description: "Numbered light-table matrix with sweeping highlight pulse and sort modes.",
   },
+  {
+    id: "index",
+    name: "Editorial Index List",
+    shortName: "Index List",
+    category: "editorial",
+    description: "Serif index rows with a sticky preview pane and sweeping highlight cursor.",
+  },
+  {
+    id: "frontpage",
+    name: "Editorial Front Page",
+    shortName: "Front Page",
+    category: "editorial",
+    description: "Turning newspaper front page with rotating lead stories and edition progress.",
+  },
+  {
+    id: "splitflap",
+    name: "Split-Flap Board",
+    shortName: "Split-Flap Board",
+    category: "editorial",
+    description: "Departure board of mechanical split-flap tiles flipping on a timer.",
+  },
+  {
+    id: "zine",
+    name: "Editorial Zine Spread",
+    shortName: "Zine Spread",
+    category: "editorial",
+    description: "Open two-page zine spreads that slide and flip like a printed booklet.",
+  },
 
-  // 3D (9)
+  // 3D (18)
   {
     id: "coverflow",
     name: "3D Coverflow",
@@ -291,8 +319,57 @@ export const GALLERY_STYLES: GalleryStyleOption[] = [
     category: "3d",
     description: "Translucent 3D bubbles rising smoothly from bottom to top with cursor breeze.",
   },
+  {
+    id: "globe",
+    name: "3D Product Globe",
+    shortName: "3D Product Globe",
+    category: "3d",
+    description: "Fibonacci sphere of billboarded product cards you can spin in depth.",
+  },
+  {
+    id: "stack",
+    name: "3D Stack Shuffle",
+    shortName: "3D Stack Shuffle",
+    category: "3d",
+    description: "Spring-loaded deck dealing and shuffling its front card on repeat.",
+  },
+  {
+    id: "kinetic",
+    name: "3D Kinetic Mobile",
+    shortName: "3D Kinetic Mobile",
+    category: "3d",
+    description: "Calder-style hanging tiers that sway gently and tilt with the pointer.",
+  },
+  {
+    id: "domino",
+    name: "3D Domino Run",
+    shortName: "3D Domino Run",
+    category: "3d",
+    description: "Arc of standing cards toppling in sequence and rising back up.",
+  },
+  {
+    id: "coaster",
+    name: "3D Coaster Rail",
+    shortName: "3D Coaster Rail",
+    category: "3d",
+    description: "Cards riding a banked oval track past static sleepers; drag to scrub.",
+  },
+  {
+    id: "fan",
+    name: "3D Folding Fan",
+    shortName: "3D Folding Fan",
+    category: "3d",
+    description: "Hinged hand-fan blades opening and closing in a rhythmic flutter.",
+  },
+  {
+    id: "diorama",
+    name: "3D Depth Diorama",
+    shortName: "3D Depth Diorama",
+    category: "3d",
+    description: "Layered parallax shadow-box moving the subject through six planes.",
+  },
 
-  // Mouse-Interactive (5)
+  // Mouse-Interactive (8)
   {
     id: "scatter",
     name: "Polaroid Scatter",
@@ -327,5 +404,26 @@ export const GALLERY_STYLES: GalleryStyleOption[] = [
     shortName: "Fisheye Dock",
     category: "interactive",
     description: "Elastic dock wave magnifying images around your cursor with smooth springs.",
+  },
+  {
+    id: "ripple",
+    name: "Cursor Ripple Grid",
+    shortName: "Ripple Grid",
+    category: "interactive",
+    description: "Calm tile wall where cursor movement sends soft waves across the grid.",
+  },
+  {
+    id: "loupe",
+    name: "Magnifier Loupe",
+    shortName: "Magnifier Loupe",
+    category: "interactive",
+    description: "Optical loupe that glides over the grid magnifying products under the lens.",
+  },
+  {
+    id: "constellation",
+    name: "Constellation Drift",
+    shortName: "Constellation Drift",
+    category: "interactive",
+    description: "Drifting medallions linked by live constellation lines that follow your cursor.",
   },
 ];

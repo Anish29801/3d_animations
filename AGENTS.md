@@ -1,17 +1,17 @@
 # Contribution guide
 
 This repository is a Next.js App Router application presenting **Gallery Studio** —
-22 continuously animated product galleries on a light (`#ffffff`) or dark (`#0a0a0b`)
+36 continuously animated product galleries on a light (`#ffffff`) or dark (`#0a0a0b`)
 studio canvas, toggled with the moon/sun button in the navbar.
 
 ## Code ownership
 
 - `src/app/` owns routes, metadata, global CSS, and API route handlers (`GET /api/health`).
 - `src/components/gallery/` owns the showcase shell (`GalleryShowcase.tsx`), `ThemeToggle.tsx`, shared `Lightbox.tsx`, and the 7 core galleries.
-- `src/components/gallery/3d/` owns 9 3D motion galleries (`Helix`, `Tunnel`, `Cube`, `Flipbook`, `Wave`, `Wheel`, `Origami`, `CollidingBubbles`, `RisingBubbles`).
-- `src/components/gallery/editorial/` owns 3 editorial galleries (`Bento`, `Spotlight`, `ContactSheet`).
-- `src/components/gallery/interactive/` owns 3 mouse-interactive galleries (`Magnetic`, `SpotlightCursor`, `FisheyeDock`).
-- `src/data/gallery.ts` owns the 14 live CDN product images (`cdn.dummyjson.com`) and metadata for all 22 styles.
+- `src/components/gallery/3d/` owns 16 3D motion galleries (`Helix`, `Tunnel`, `Cube`, `Flipbook`, `Wave`, `Wheel`, `Origami`, `CollidingBubbles`, `RisingBubbles`, `Globe`, `Stack`, `KineticMobile`, `Domino`, `Coaster`, `Fan`, `Diorama`).
+- `src/components/gallery/editorial/` owns 7 editorial galleries (`Bento`, `Spotlight`, `ContactSheet`, `IndexList`, `FrontPage`, `SplitFlap`, `ZineSpread`).
+- `src/components/gallery/interactive/` owns 6 mouse-interactive galleries (`Magnetic`, `SpotlightCursor`, `FisheyeDock`, `RippleGrid`, `Loupe`, `Constellation`).
+- `src/data/gallery.ts` owns the 14 live CDN product images (`cdn.dummyjson.com`) and metadata for all 36 styles.
 - `src/types/` owns shared TypeScript contracts (`api.ts`, `gallery.ts`).
 - `src/utils/` owns reusable helpers (`axiosInstance.ts`).
 - `README.md` is the canonical setup and gallery catalog guide.

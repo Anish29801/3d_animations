@@ -6,11 +6,18 @@ import { Box, LayoutGrid, Menu, MousePointerClick, Search, X } from "lucide-reac
 import { GALLERY_IMAGES, GALLERY_STYLES } from "@/data/gallery";
 import type { GalleryCategory, GalleryStyleId } from "@/types/gallery";
 import { CollidingBubblesGallery } from "./3d/CollidingBubblesGallery";
+import { CoasterGallery } from "./3d/CoasterGallery";
 import { CubeGallery } from "./3d/CubeGallery";
+import { DioramaGallery } from "./3d/DioramaGallery";
+import { DominoGallery } from "./3d/DominoGallery";
+import { FanGallery } from "./3d/FanGallery";
 import { FlipbookGallery } from "./3d/FlipbookGallery";
+import { GlobeGallery } from "./3d/GlobeGallery";
 import { HelixGallery } from "./3d/HelixGallery";
+import { KineticMobileGallery } from "./3d/KineticMobileGallery";
 import { OrigamiGallery } from "./3d/OrigamiGallery";
 import { RisingBubblesGallery } from "./3d/RisingBubblesGallery";
+import { StackGallery } from "./3d/StackGallery";
 import { TunnelGallery } from "./3d/TunnelGallery";
 import { WaveGallery } from "./3d/WaveGallery";
 import { WheelGallery } from "./3d/WheelGallery";
@@ -19,9 +26,16 @@ import { CoverflowGallery } from "./CoverflowGallery";
 import { CursorGallery } from "./CursorGallery";
 import { BentoGallery } from "./editorial/BentoGallery";
 import { ContactSheetGallery } from "./editorial/ContactSheetGallery";
+import { FrontPageGallery } from "./editorial/FrontPageGallery";
+import { IndexListGallery } from "./editorial/IndexListGallery";
 import { SpotlightGallery } from "./editorial/SpotlightGallery";
+import { SplitFlapGallery } from "./editorial/SplitFlapGallery";
+import { ZineSpreadGallery } from "./editorial/ZineSpreadGallery";
+import { ConstellationGallery } from "./interactive/ConstellationGallery";
 import { FisheyeDockGallery } from "./interactive/FisheyeDockGallery";
+import { LoupeGallery } from "./interactive/LoupeGallery";
 import { MagneticGallery } from "./interactive/MagneticGallery";
+import { RippleGridGallery } from "./interactive/RippleGridGallery";
 import { SpotlightCursorGallery } from "./interactive/SpotlightCursorGallery";
 import { Lightbox } from "./Lightbox";
 import { MarqueeGallery } from "./MarqueeGallery";
@@ -194,7 +208,7 @@ export function GalleryShowcase() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen w-full bg-white text-neutral-900">
-        {/* Desktop Left Sidebar Navbar — All 20 animation names */}
+        {/* Desktop Left Sidebar Navbar — all gallery names */}
         <aside className="sticky top-0 hidden h-screen w-[258px] shrink-0 flex-col border-r border-neutral-200/80 bg-white lg:flex">
           <div className="border-b border-neutral-100 px-5 py-4">
             <div className="flex items-start justify-between gap-2">
@@ -212,7 +226,7 @@ export function GalleryShowcase() {
           </div>
 
           <nav
-            aria-label="All 20 gallery animations"
+            aria-label={`All ${GALLERY_STYLES.length} gallery animations`}
             className="no-scrollbar flex-1 overflow-y-auto"
           >
             {renderNavList("desktop")}
@@ -290,7 +304,7 @@ export function GalleryShowcase() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open all 20 animations menu"
+              aria-label={`Open all ${GALLERY_STYLES.length} animations menu`}
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 shadow-xs"
             >
               <Menu size={15} />
@@ -332,7 +346,7 @@ export function GalleryShowcase() {
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 aria-label={currentMeta.name}
               >
-                {/* Editorial (6) */}
+                {/* Editorial (10) */}
                 {activeStyle === "masonry" && (
                   <MasonryGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
                 )}
@@ -351,8 +365,20 @@ export function GalleryShowcase() {
                 {activeStyle === "contact" && (
                   <ContactSheetGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
                 )}
+                {activeStyle === "index" && (
+                  <IndexListGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "frontpage" && (
+                  <FrontPageGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "splitflap" && (
+                  <SplitFlapGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "zine" && (
+                  <ZineSpreadGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
 
-                {/* 3D (9) */}
+                {/* 3D (18) */}
                 {activeStyle === "coverflow" && (
                   <CoverflowGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
                 )}
@@ -392,8 +418,32 @@ export function GalleryShowcase() {
                     onSelect={setLightboxIndex}
                   />
                 )}
+                {activeStyle === "globe" && (
+                  <GlobeGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "stack" && (
+                  <StackGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "kinetic" && (
+                  <KineticMobileGallery
+                    images={GALLERY_IMAGES}
+                    onSelect={setLightboxIndex}
+                  />
+                )}
+                {activeStyle === "domino" && (
+                  <DominoGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "coaster" && (
+                  <CoasterGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "fan" && (
+                  <FanGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "diorama" && (
+                  <DioramaGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
 
-                {/* Interactive (5) */}
+                {/* Interactive (8) */}
                 {activeStyle === "scatter" && (
                   <ScatterGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
                 )}
@@ -411,6 +461,18 @@ export function GalleryShowcase() {
                 )}
                 {activeStyle === "fisheye" && (
                   <FisheyeDockGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "ripple" && (
+                  <RippleGridGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "loupe" && (
+                  <LoupeGallery images={GALLERY_IMAGES} onSelect={setLightboxIndex} />
+                )}
+                {activeStyle === "constellation" && (
+                  <ConstellationGallery
+                    images={GALLERY_IMAGES}
+                    onSelect={setLightboxIndex}
+                  />
                 )}
               </motion.section>
             </AnimatePresence>

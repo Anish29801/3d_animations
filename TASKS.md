@@ -11,4 +11,9 @@
 - [x] Add **live search** inside the left sidebar navbar and mobile drawer.
 - [x] Update all markdown docs (`README.md`, `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `TASKS.md`, `REPORT.md`, `ai_context/README.md`).
 - [x] Add light/dark theme toggle (moon/sun icon) in the sidebar, mobile header, and mobile drawer with `localStorage` persistence, OS color-scheme default, and dark-themed styling across all 22 galleries and the Lightbox.
+- [x] Add 7 new 3D galleries: Product Globe, Stack Shuffle, Kinetic Mobile, Domino Run, Coaster Rail, Folding Fan, Depth Diorama.
+- [x] Add 4 new Editorial galleries: Index List, Front Page, Split-Flap Board, Zine Spread.
+- [x] Add 3 new Mouse-Interactive galleries: Ripple Grid, Magnifier Loupe, Constellation Drift.
+- [x] Register all 14 new styles in `src/types/gallery.ts` and `src/data/gallery.ts`, wire them into `GalleryShowcase.tsx` (36 total: 10 Editorial, 18 3D, 8 Interactive).
+- [x] Verify all 36 galleries (lint, typecheck, build, Playwright light/dark/reduced-motion/mobile/lightbox checks) and update docs.
 - [ ] Permanently delete unreferenced `img/` and `public/img/` folders (awaiting explicit user confirmation since this folder is not a Git repository).
