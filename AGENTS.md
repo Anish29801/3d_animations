@@ -1,12 +1,13 @@
 # Contribution guide
 
 This repository is a Next.js App Router application presenting **Gallery Studio** —
-22 continuously animated product galleries on a pure white (`#ffffff`) studio canvas.
+22 continuously animated product galleries on a light (`#ffffff`) or dark (`#0a0a0b`)
+studio canvas, toggled with the moon/sun button in the navbar.
 
 ## Code ownership
 
 - `src/app/` owns routes, metadata, global CSS, and API route handlers (`GET /api/health`).
-- `src/components/gallery/` owns the showcase shell (`GalleryShowcase.tsx`), shared `Lightbox.tsx`, and the 7 core galleries.
+- `src/components/gallery/` owns the showcase shell (`GalleryShowcase.tsx`), `ThemeToggle.tsx`, shared `Lightbox.tsx`, and the 7 core galleries.
 - `src/components/gallery/3d/` owns 9 3D motion galleries (`Helix`, `Tunnel`, `Cube`, `Flipbook`, `Wave`, `Wheel`, `Origami`, `CollidingBubbles`, `RisingBubbles`).
 - `src/components/gallery/editorial/` owns 3 editorial galleries (`Bento`, `Spotlight`, `ContactSheet`).
 - `src/components/gallery/interactive/` owns 3 mouse-interactive galleries (`Magnetic`, `SpotlightCursor`, `FisheyeDock`).
@@ -18,7 +19,7 @@ This repository is a Next.js App Router application presenting **Gallery Studio*
 
 ## Change checklist
 
-1. Keep the pure white (`#ffffff`) studio canvas and crisp neutral UI styling consistent.
+1. Keep the light (`#ffffff`) and dark (`#0a0a0b`) studio canvases and crisp neutral UI styling consistent in both themes. Dark mode works by inverting Tailwind's white/neutral variables under `.dark` in `src/app/globals.css`; use `dark:` variants for literal colors.
 2. Ensure every gallery respects `prefers-reduced-motion: reduce` and has keyboard-accessible controls.
 3. Keep mobile/tablet layouts free of horizontal page overflow down to `320px`.
 4. Update relevant `.md` docs when routes, gallery counts, dependencies, or assets change.

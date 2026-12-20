@@ -222,7 +222,7 @@ export function ScatterGallery({ images, onSelect }: ScatterGalleryProps) {
           ref={containerRef}
           onMouseEnter={() => setHoverPaused(true)}
           onMouseLeave={() => setHoverPaused(false)}
-          className="relative h-[540px] w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] bg-white sm:h-[640px]"
+          className="relative h-[540px] w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] bg-white sm:h-[640px] dark:bg-[radial-gradient(#2c2c34_1px,transparent_1px)]"
         >
           {images.map((image, index) => {
             const placement = placements[index];

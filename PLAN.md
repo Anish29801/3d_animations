@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Provide a clean, white-canvas studio showcasing **22 distinct, continuously animated
+Provide a clean light/dark studio showcasing **22 distinct, continuously animated
 product gallery styles** powered by live CDN product photography (`cdn.dummyjson.com`),
-with instant browsing via a searchable **left sidebar navbar**.
+with instant browsing via a searchable **left sidebar navbar** and a moon/sun theme toggle.
 
 ## Structure
 
@@ -16,7 +16,8 @@ with instant browsing via a searchable **left sidebar navbar**.
 
 - Sticky desktop **left sidebar** (`258px`) listing all 22 styles grouped by category, with a **live search box** (filters by name, category, or description; `Esc` or `×` clears).
 - Mobile/tablet slide-over left drawer containing the same search input and full 22-style list.
-- Shared frosted-white **Lightbox** (`←`, `→`, `Esc`, dot indicators, product label, dimensions).
+- Shared frosted **Lightbox** (`←`, `→`, `Esc`, dot indicators, product label, dimensions).
+- **Light / dark theme toggle** (moon/sun icon) in the desktop sidebar header, mobile header, and mobile drawer; applies `.dark` on `<html>`, persists in `localStorage`, and defaults to the OS color scheme without flash.
 - Full `prefers-reduced-motion: reduce` support across CSS keyframes and JS animation loops.
 
 ## Assets

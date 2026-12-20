@@ -296,7 +296,7 @@ export function CollidingBubblesGallery({
       <div
         ref={stageRef}
         style={{ height: `${stageHeight}px` }}
-        className="relative w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_30%_20%,#f4f8ff_0%,#ffffff_55%,#fafafa_100%)] select-none"
+        className="relative w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_30%_20%,#f4f8ff_0%,#ffffff_55%,#fafafa_100%)] select-none dark:bg-[radial-gradient(circle_at_30%_20%,#111827_0%,#0b0d12_55%,#0a0a0b_100%)]"
       >
         {images.map((image, index) => (
           <button
@@ -362,7 +362,7 @@ export function CollidingBubblesGallery({
             style={{
               background: `radial-gradient(circle at 30% 26%, rgba(255,255,255,0.98) 0%, ${BUBBLE_TINTS[index % BUBBLE_TINTS.length]} 62%, rgba(255,255,255,0.75) 100%)`,
             }}
-            className="absolute top-0 left-0 flex cursor-grab items-center justify-center overflow-hidden rounded-full border border-white/90 p-2.5 backdrop-blur-xs transition-colors active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+            className="absolute top-0 left-0 flex cursor-grab items-center justify-center overflow-hidden rounded-full border border-[#ffffff]/90 p-2.5 backdrop-blur-xs transition-colors active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
           >
             <Image
               src={image.src}
@@ -376,11 +376,11 @@ export function CollidingBubblesGallery({
             {/* Glossy 3D bubble specular crescent */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-[10%] left-[16%] h-[22%] w-[34%] -rotate-24 rounded-full bg-gradient-to-b from-white/95 to-white/0 blur-[1px]"
+              className="pointer-events-none absolute top-[10%] left-[16%] h-[22%] w-[34%] -rotate-24 rounded-full bg-gradient-to-b from-[#ffffff]/95 to-[#ffffff]/0 blur-[1px]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-[18%] bottom-[12%] h-[10%] w-[18%] rotate-24 rounded-full bg-white/75 blur-[2px]"
+              className="pointer-events-none absolute right-[18%] bottom-[12%] h-[10%] w-[18%] rotate-24 rounded-full bg-[#ffffff]/75 blur-[2px]"
             />
           </button>
         ))}

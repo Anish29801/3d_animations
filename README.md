@@ -1,9 +1,14 @@
 # Gallery Studio
 
 A Next.js App Router showcase featuring **22 continuously animated product gallery
-styles** on a clean white canvas (`#ffffff`), with a **searchable left sidebar navbar**
-listing all 22 animations grouped by **Editorial (6)**, **3D Motion (11)**, and **Mouse
-Interactive (5)**. Product images load directly from `cdn.dummyjson.com`.
+styles** on a clean light (`#ffffff`) or dark (`#0a0a0b`) studio canvas, with a
+**searchable left sidebar navbar** listing all 22 animations grouped by **Editorial (6)**,
+**3D Motion (11)**, and **Mouse Interactive (5)**. Product images load directly from
+`cdn.dummyjson.com`.
+
+Use the **moon / sun toggle** in the sidebar header (and mobile header/drawer) to switch
+themes. The choice persists in `localStorage` (`gallery-studio-theme`), with the OS color
+scheme used as the default until the first toggle.
 
 ## All 22 Gallery Styles
 
@@ -68,6 +73,7 @@ src/
 │   ├── CoverflowGallery.tsx
 │   ├── CursorGallery.tsx
 │   ├── GalleryShowcase.tsx    # Searchable left sidebar + mobile drawer + lightbox host
+│   ├── ThemeToggle.tsx        # Moon/sun light–dark theme toggle with persistence
 │   ├── Lightbox.tsx
 │   ├── MarqueeGallery.tsx
 │   ├── MasonryGallery.tsx

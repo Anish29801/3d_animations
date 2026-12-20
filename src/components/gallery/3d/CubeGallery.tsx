@@ -89,7 +89,7 @@ export function CubeGallery({ images, onSelect }: CubeGalleryProps) {
       </div>
 
       <div
-        className="relative flex h-[430px] w-full cursor-grab items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f8f8f9_0%,#ffffff_70%)] select-none active:cursor-grabbing sm:h-[520px]"
+        className="relative flex h-[430px] w-full cursor-grab items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f8f8f9_0%,#ffffff_70%)] select-none active:cursor-grabbing sm:h-[520px] dark:bg-[radial-gradient(circle_at_center,#15151a_0%,#0a0a0b_70%)]"
         style={{ perspective: "1200px" }}
         onPointerDown={(e) => {
           dragRef.current = {

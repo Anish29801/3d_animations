@@ -10,4 +10,5 @@
 - [x] Add **3D Colliding Bubbles** (elastic collision physics, drag/flick, burst) and **3D Rising Bubbles** (bottom-to-top stream with breeze & speed modes) — **22 total**.
 - [x] Add **live search** inside the left sidebar navbar and mobile drawer.
 - [x] Update all markdown docs (`README.md`, `AGENTS.md`, `CLAUDE.md`, `PLAN.md`, `TASKS.md`, `REPORT.md`, `ai_context/README.md`).
+- [x] Add light/dark theme toggle (moon/sun icon) in the sidebar, mobile header, and mobile drawer with `localStorage` persistence, OS color-scheme default, and dark-themed styling across all 22 galleries and the Lightbox.
 - [ ] Permanently delete unreferenced `img/` and `public/img/` folders (awaiting explicit user confirmation since this folder is not a Git repository).

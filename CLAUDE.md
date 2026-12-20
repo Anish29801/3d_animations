@@ -4,9 +4,10 @@
 
 **Gallery Studio** is a Next.js App Router showcase featuring **22 continuously animated
 product gallery styles** (6 Editorial, 11 3D Motion, 5 Mouse Interactive) on a clean
-white (`#ffffff`) studio canvas.
+light (`#ffffff`) or dark (`#0a0a0b`) studio canvas.
 
 - Navigation lives in a sticky **left sidebar navbar** on desktop (`lg+`) and a slide-over left drawer on mobile/tablet, complete with **live search** across animation names, categories, and descriptions.
+- A **moon / sun theme toggle** sits in the sidebar header, mobile header, and mobile drawer. It toggles `.dark` on `<html>`, persists to `localStorage` (`gallery-studio-theme`), and defaults to the OS color scheme via an inline init script in `src/app/layout.tsx`.
 - All 14 product images load from the live CDN `https://cdn.dummyjson.com/product-images/` (allowed in `next.config.ts`).
 - Clicking any product image in any gallery opens the shared keyboard-accessible `Lightbox`.
 
@@ -16,7 +17,7 @@ white (`#ffffff`) studio canvas.
 - `framer-motion` for springs, transitions, `layoutId` indicators, and drag gestures.
 - `lucide-react` for UI icons; `axios` and `three` retained in `package.json`.
 - Application code lives under `src/` with the `@/*` path alias.
-- Global theme tokens, marquee/float keyframes, and `.no-scrollbar` live in `src/app/globals.css`.
+- Global light/dark tokens (`.dark` inverts `--color-white` and `--color-neutral-*`), marquee/float keyframes, and `.no-scrollbar` live in `src/app/globals.css`.
 - Health check: `src/app/api/health/route.ts`.
 
 ## Implementation rules

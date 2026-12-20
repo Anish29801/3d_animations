@@ -91,7 +91,7 @@ export function FlipbookGallery({ images, onSelect }: FlipbookGalleryProps) {
 
       {/* Desktop Open Two-Page Spread */}
       <div
-        className="relative hidden h-[470px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f5f5f6_0%,#ffffff_76%)] md:flex"
+        className="relative hidden h-[470px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f5f5f6_0%,#ffffff_76%)] dark:bg-[radial-gradient(circle_at_center,#15151a_0%,#0a0a0b_76%)] md:flex"
         style={{ perspective: "1800px" }}
       >
         <div
@@ -246,7 +246,7 @@ export function FlipbookGallery({ images, onSelect }: FlipbookGalleryProps) {
 
       {/* Mobile Clean 3D Card Flip (never clips off left edge) */}
       <div
-        className="relative flex h-[400px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f5f5f6_0%,#ffffff_76%)] p-4 md:hidden"
+        className="relative flex h-[400px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f5f5f6_0%,#ffffff_76%)] dark:bg-[radial-gradient(circle_at_center,#15151a_0%,#0a0a0b_76%)] p-4 md:hidden"
         style={{ perspective: "1200px" }}
       >
         <AnimatePresence mode="wait">

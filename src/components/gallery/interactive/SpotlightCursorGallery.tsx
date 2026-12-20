@@ -137,7 +137,7 @@ export function SpotlightCursorGallery({
         {/* Subtle ring around the beam */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80 shadow-[0_0_60px_rgba(255,255,255,0.5)]"
+          className="pointer-events-none absolute h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ffffff]/80 shadow-[0_0_60px_rgba(255,255,255,0.5)]"
           style={{
             left: `${beam.x}px`,
             top: `${beam.y}px`,

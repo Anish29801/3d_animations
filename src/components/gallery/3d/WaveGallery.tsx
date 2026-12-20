@@ -48,7 +48,7 @@ export function WaveGallery({ images, onSelect }: WaveGalleryProps) {
       </div>
 
       <div
-        className="relative flex w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f8f8f9_0%,#ffffff_76%)] px-4 py-12 sm:px-8 sm:py-16"
+        className="relative flex w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#f8f8f9_0%,#ffffff_76%)] px-4 py-12 sm:px-8 sm:py-16 dark:bg-[radial-gradient(circle_at_center,#15151a_0%,#0a0a0b_76%)]"
         style={{ perspective: "1300px" }}
       >
         <div

@@ -159,7 +159,7 @@ export function CursorGallery({ images, onSelect }: CursorGalleryProps) {
         ref={stageRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:28px_28px] bg-white sm:h-[580px] lg:h-[640px]"
+        className="relative h-[460px] w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:28px_28px] bg-white sm:h-[580px] lg:h-[640px] dark:bg-[radial-gradient(#2c2c34_1px,transparent_1px)]"
       >
         {mode === "field" ? (
           <motion.div

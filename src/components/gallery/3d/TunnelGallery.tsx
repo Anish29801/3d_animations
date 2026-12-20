@@ -70,7 +70,7 @@ export function TunnelGallery({ images, onSelect }: TunnelGalleryProps) {
       </div>
 
       <div
-        className="relative flex h-[500px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#fafafa_0%,#ffffff_72%)] sm:h-[580px]"
+        className="relative flex h-[500px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/80 bg-[radial-gradient(circle_at_center,#fafafa_0%,#ffffff_72%)] sm:h-[580px] dark:bg-[radial-gradient(circle_at_center,#141419_0%,#0a0a0b_72%)]"
         style={{ perspective: "980px" }}
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();

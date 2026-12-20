@@ -177,12 +177,12 @@ export function RisingBubblesGallery({
         onPointerLeave={() => {
           windRef.current = 0;
         }}
-        className="relative h-[560px] w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[linear-gradient(to_top,#f2f7ff_0%,#ffffff_52%,#fcfdff_100%)] sm:h-[660px]"
+        className="relative h-[560px] w-full overflow-hidden rounded-3xl border border-neutral-200/80 bg-[linear-gradient(to_top,#f2f7ff_0%,#ffffff_52%,#fcfdff_100%)] sm:h-[660px] dark:bg-[linear-gradient(to_top,#0c1420_0%,#0b0b0e_52%,#0a0a0b_100%)]"
       >
         {/* Subtle bottom mist glow where bubbles rise from */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-sky-100/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-sky-100/45 to-transparent dark:from-sky-400/10"
         />
 
         {images.map((image, index) => (
@@ -205,7 +205,7 @@ export function RisingBubblesGallery({
               boxShadow:
                 "inset -10px -12px 24px rgba(15,23,42,0.08), inset 10px 10px 22px rgba(255,255,255,0.95), 0 16px 34px rgba(15,23,42,0.12)",
             }}
-            className="absolute top-0 left-0 flex items-center justify-center overflow-hidden rounded-full border border-white/95 p-2.5 backdrop-blur-xs transition-shadow hover:shadow-[0_22px_50px_rgba(15,23,42,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+            className="absolute top-0 left-0 flex items-center justify-center overflow-hidden rounded-full border border-[#ffffff]/95 p-2.5 backdrop-blur-xs transition-shadow hover:shadow-[0_22px_50px_rgba(15,23,42,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
           >
             <Image
               src={image.src}
@@ -218,11 +218,11 @@ export function RisingBubblesGallery({
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-[10%] left-[16%] h-[22%] w-[34%] -rotate-24 rounded-full bg-gradient-to-b from-white/95 to-white/0 blur-[1px]"
+              className="pointer-events-none absolute top-[10%] left-[16%] h-[22%] w-[34%] -rotate-24 rounded-full bg-gradient-to-b from-[#ffffff]/95 to-[#ffffff]/0 blur-[1px]"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-[18%] bottom-[12%] h-[9%] w-[18%] rotate-24 rounded-full bg-white/75 blur-[2px]"
+              className="pointer-events-none absolute right-[18%] bottom-[12%] h-[9%] w-[18%] rotate-24 rounded-full bg-[#ffffff]/75 blur-[2px]"
             />
           </button>
         ))}

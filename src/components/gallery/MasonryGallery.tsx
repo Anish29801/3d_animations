@@ -30,10 +30,10 @@ const WATERFALL_RATIOS: string[] = [
 ];
 
 const CARD_TINTS = [
-  "bg-[#f8f8f9]",
-  "bg-[#f7f7f8]",
-  "bg-[#f9f9fa]",
-  "bg-[#f6f7f9]",
+  "bg-[#f8f8f9] dark:bg-[#131316]",
+  "bg-[#f7f7f8] dark:bg-[#121215]",
+  "bg-[#f9f9fa] dark:bg-[#141417]",
+  "bg-[#f6f7f9] dark:bg-[#111318]",
 ];
 
 export function MasonryGallery({ images, onSelect }: MasonryGalleryProps) {

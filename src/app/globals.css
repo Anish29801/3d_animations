@@ -1,9 +1,31 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   color-scheme: light;
   --background: #ffffff;
   --foreground: #171717;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0b;
+  --foreground: #f4f4f5;
+
+  /* Inverted neutral ramp so existing white/neutral utilities retheme automatically. */
+  --color-white: #0a0a0b;
+  --color-neutral-50: #121214;
+  --color-neutral-100: #1a1a1e;
+  --color-neutral-200: #28282e;
+  --color-neutral-300: #3a3a43;
+  --color-neutral-400: #8e8e99;
+  --color-neutral-500: #a5a5af;
+  --color-neutral-600: #bfbfc7;
+  --color-neutral-700: #d4d4da;
+  --color-neutral-800: #e6e6ea;
+  --color-neutral-900: #f4f4f5;
+  --color-neutral-950: #fafafa;
 }
 
 @theme inline {

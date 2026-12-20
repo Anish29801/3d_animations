@@ -28,6 +28,7 @@ import { MarqueeGallery } from "./MarqueeGallery";
 import { MasonryGallery } from "./MasonryGallery";
 import { OrbitGallery } from "./OrbitGallery";
 import { ScatterGallery } from "./ScatterGallery";
+import { ThemeToggle } from "./ThemeToggle";
 
 type RealCategory = Exclude<GalleryCategory, "all">;
 
@@ -173,7 +174,7 @@ export function GalleryShowcase() {
                       )}
                       <span
                         className={`relative z-10 text-[10px] font-semibold tabular-nums ${
-                          isActive ? "text-neutral-400" : "text-neutral-400"
+                          isActive ? "text-white/60" : "text-neutral-400"
                         }`}
                       >
                         {number}
@@ -196,12 +197,17 @@ export function GalleryShowcase() {
         {/* Desktop Left Sidebar Navbar — All 20 animation names */}
         <aside className="sticky top-0 hidden h-screen w-[258px] shrink-0 flex-col border-r border-neutral-200/80 bg-white lg:flex">
           <div className="border-b border-neutral-100 px-5 py-4">
-            <h1 className="text-base font-semibold tracking-tight text-neutral-950">
-              Gallery Studio
-            </h1>
-            <p className="mt-0.5 text-xs font-medium text-neutral-400 tabular-nums">
-              {GALLERY_STYLES.length} animations · {GALLERY_IMAGES.length} CDN products
-            </p>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h1 className="text-base font-semibold tracking-tight text-neutral-950">
+                  Gallery Studio
+                </h1>
+                <p className="mt-0.5 text-xs font-medium text-neutral-400 tabular-nums">
+                  {GALLERY_STYLES.length} animations · {GALLERY_IMAGES.length} CDN products
+                </p>
+              </div>
+              <ThemeToggle />
+            </div>
             {renderSearchBox()}
           </div>
 
@@ -251,14 +257,17 @@ export function GalleryShowcase() {
                         {GALLERY_IMAGES.length} CDN products
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setMobileMenuOpen(false)}
-                      aria-label="Close menu"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-700"
-                    >
-                      <X size={16} />
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <ThemeToggle />
+                      <button
+                        type="button"
+                        onClick={() => setMobileMenuOpen(false)}
+                        aria-label="Close menu"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-700"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
                   </div>
                   {renderSearchBox()}
                 </div>
@@ -288,7 +297,7 @@ export function GalleryShowcase() {
               <span>Animations</span>
             </button>
 
-            <div className="min-w-0 truncate text-right">
+            <div className="min-w-0 flex-1 truncate text-right">
               <span className="text-xs font-semibold text-neutral-950">
                 {currentMeta.shortName}
               </span>
@@ -296,6 +305,8 @@ export function GalleryShowcase() {
                 {String(activeIdxInList + 1).padStart(2, "0")}/{GALLERY_STYLES.length}
               </span>
             </div>
+
+            <ThemeToggle />
           </header>
 
           <main className="w-full flex-1 pt-6 lg:pt-8">
