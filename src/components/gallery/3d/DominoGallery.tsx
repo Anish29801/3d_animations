@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface DominoGalleryProps {
@@ -28,7 +27,6 @@ const MAX_TILT = 78;
 export function DominoGallery({ images, onSelect }: DominoGalleryProps) {
   const count = images.length;
   const [time, setTime] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
   const [dims, setDims] = useState<Dims>({ spanX: 560, spanZ: 300, cardW: 118, cardH: 158 });
 
   useEffect(() => {
@@ -46,7 +44,6 @@ export function DominoGallery({ images, onSelect }: DominoGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let id = 0;
@@ -59,7 +56,7 @@ export function DominoGallery({ images, onSelect }: DominoGalleryProps) {
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [isAuto]);
+  }, []);
 
   const lastIndex = Math.max(0, count - 1);
   const cycle = lastIndex * STEP + FALL + HOLD + lastIndex * RISE_STEP + RISE + TAIL;
@@ -73,14 +70,6 @@ export function DominoGallery({ images, onSelect }: DominoGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           3D domino arc · Topple in sequence, then rise
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Play"}</span>
-        </button>
       </div>
 
       <div

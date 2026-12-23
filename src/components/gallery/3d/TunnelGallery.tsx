@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface TunnelGalleryProps {
@@ -21,7 +20,6 @@ const LANE_OFFSETS = [
 
 export function TunnelGallery({ images, onSelect }: TunnelGalleryProps) {
   const [progress, setProgress] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
   const [look, setLook] = useState({ x: 0, y: 0 });
   const [spread, setSpread] = useState({ rx: 320, ry: 200, cardW: 190 });
 
@@ -38,7 +36,6 @@ export function TunnelGallery({ images, onSelect }: TunnelGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let id = 0;
@@ -51,7 +48,7 @@ export function TunnelGallery({ images, onSelect }: TunnelGalleryProps) {
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [isAuto]);
+  }, []);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -59,14 +56,6 @@ export function TunnelGallery({ images, onSelect }: TunnelGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Infinite Z-axis corridor · Move cursor to steer camera
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Fly"}</span>
-        </button>
       </div>
 
       <div

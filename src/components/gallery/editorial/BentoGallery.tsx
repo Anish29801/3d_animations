@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Expand, Pause, Play } from "lucide-react";
+import { Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface BentoGalleryProps {
@@ -31,17 +31,15 @@ const BENTO_SPANS: string[] = [
 
 export function BentoGallery({ images, onSelect }: BentoGalleryProps) {
   const [pulseIdx, setPulseIdx] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setPulseIdx((prev) => (prev + 1) % images.length);
     }, 1800);
     return () => window.clearInterval(timer);
-  }, [isAuto, images.length]);
+  }, [images.length]);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -49,14 +47,6 @@ export function BentoGallery({ images, onSelect }: BentoGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Asymmetric editorial spread · Sweeping studio highlight
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause highlight" : "Auto highlight"}</span>
-        </button>
       </div>
 
       <div className="grid auto-rows-[210px] grid-cols-1 gap-4 sm:auto-rows-[220px] sm:grid-cols-2 md:grid-cols-12">

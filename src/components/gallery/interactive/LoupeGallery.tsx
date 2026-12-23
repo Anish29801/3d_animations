@@ -8,7 +8,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface LoupeGalleryProps {
@@ -44,9 +43,6 @@ const TILE_CLASS =
 
 const INTERACTIVE_TILE_CLASS = `${TILE_CLASS} cursor-zoom-in text-left transition-shadow duration-200 hover:shadow-[0_12px_28px_rgba(15,23,42,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900`;
 
-const PAUSE_PILL_CLASS =
-  "motion-reduce:hidden inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900";
-
 function TileVisual({ image, alt }: { image: GalleryImage; alt: string }) {
   return (
     <>
@@ -70,7 +66,6 @@ export function LoupeGallery({ images, onSelect }: LoupeGalleryProps) {
   const count = images.length;
   const total = String(count).padStart(2, "0");
 
-  const [isAuto, setIsAuto] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [loupeSize, setLoupeSize] = useState(LOUPE_DESKTOP);
   const [visible, setVisible] = useState(false);
@@ -209,7 +204,7 @@ export function LoupeGallery({ images, onSelect }: LoupeGalleryProps) {
       setLoupeVisible(true);
 
       if (!loopActiveRef.current) {
-        // No rAF running (paused or reduced motion): track the pointer 1:1.
+        // No rAF running (reduced motion): track the pointer 1:1.
         posRef.current = { x, y };
         initializedRef.current = true;
         paintLoupe();
@@ -263,14 +258,14 @@ export function LoupeGallery({ images, onSelect }: LoupeGalleryProps) {
 
   // When ambient motion is off, hide the loupe unless the pointer is on stage.
   useEffect(() => {
-    if (isAuto && !reducedMotion) return;
+    if (!reducedMotion) return;
     if (!pointerInsideRef.current) setLoupeVisible(false);
-  }, [isAuto, reducedMotion, setLoupeVisible]);
+  }, [reducedMotion, setLoupeVisible]);
 
-  // Smooth follow + idle Lissajous auto-scan. Skipped while paused or when the
-  // user prefers reduced motion (the loupe then tracks the pointer directly).
+  // Smooth follow + idle Lissajous auto-scan. Skipped when the user prefers
+  // reduced motion (the loupe then tracks the pointer directly).
   useEffect(() => {
-    if (!isAuto || reducedMotion) return;
+    if (reducedMotion) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     loopActiveRef.current = true;
@@ -335,7 +330,7 @@ export function LoupeGallery({ images, onSelect }: LoupeGalleryProps) {
       cancelAnimationFrame(frame);
       loopActiveRef.current = false;
     };
-  }, [isAuto, reducedMotion, paintLoupe, setLoupeVisible]);
+  }, [reducedMotion, paintLoupe, setLoupeVisible]);
 
   if (count === 0) {
     return (
@@ -364,16 +359,6 @@ export function LoupeGallery({ images, onSelect }: LoupeGalleryProps) {
             Hover and click to open — move the loupe across the board.
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          aria-label={isAuto ? "Pause auto-scan" : "Play auto-scan"}
-          className={PAUSE_PILL_CLASS}
-        >
-          {isAuto ? <Pause size={14} /> : <Play size={14} />}
-          <span>{isAuto ? "Pause" : "Play"}</span>
-        </button>
       </div>
 
       <div

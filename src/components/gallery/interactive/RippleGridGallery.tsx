@@ -4,11 +4,9 @@ import {
   useCallback,
   useEffect,
   useRef,
-  useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface RippleGridGalleryProps {
@@ -38,7 +36,6 @@ const prefersReducedMotion = () =>
 
 export function RippleGridGallery({ images, onSelect }: RippleGridGalleryProps) {
   const count = images.length;
-  const [isAuto, setIsAuto] = useState(true);
 
   const gridRef = useRef<HTMLDivElement | null>(null);
   const tileRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -131,7 +128,6 @@ export function RippleGridGallery({ images, onSelect }: RippleGridGalleryProps) 
       );
 
       if (
-        isAuto &&
         now - lastAutoRef.current >= AUTO_EVERY &&
         now - lastPointerRef.current >= IDLE_FOR_AUTO
       ) {
@@ -156,7 +152,7 @@ export function RippleGridGallery({ images, onSelect }: RippleGridGalleryProps) 
 
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [count, isAuto, spawnRipple]);
+  }, [count, spawnRipple]);
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (prefersReducedMotion()) return;
@@ -186,16 +182,6 @@ export function RippleGridGallery({ images, onSelect }: RippleGridGalleryProps) 
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Cursor ripple grid · Glide across the tiles to send ripples
         </p>
-
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          aria-label={isAuto ? "Pause auto ripples" : "Resume auto ripples"}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Resume"}</span>
-        </button>
       </div>
 
       <div

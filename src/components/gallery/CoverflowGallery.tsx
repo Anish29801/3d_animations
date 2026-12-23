@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface CoverflowGalleryProps {
@@ -20,7 +20,6 @@ function getCircularOffset(index: number, activeIndex: number, total: number) {
 
 export function CoverflowGallery({ images, onSelect }: CoverflowGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(1200);
 
@@ -52,7 +51,7 @@ export function CoverflowGallery({ images, onSelect }: CoverflowGalleryProps) {
   }, [count]);
 
   useEffect(() => {
-    if (!autoPlay || hoverPaused) return;
+    if (hoverPaused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -60,7 +59,7 @@ export function CoverflowGallery({ images, onSelect }: CoverflowGalleryProps) {
     }, 2800);
 
     return () => window.clearInterval(timer);
-  }, [autoPlay, hoverPaused, count]);
+  }, [hoverPaused, count]);
 
   const activeImage = images[activeIndex];
   const isMobile = viewportWidth < 640;
@@ -190,15 +189,6 @@ export function CoverflowGallery({ images, onSelect }: CoverflowGalleryProps) {
           className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-xs transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
         >
           <ChevronRight size={18} />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setAutoPlay((prev) => !prev)}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {autoPlay ? <Pause size={13} /> : <Play size={13} />}
-          <span>{autoPlay ? "Pause" : "Auto-play"}</span>
         </button>
       </div>
 

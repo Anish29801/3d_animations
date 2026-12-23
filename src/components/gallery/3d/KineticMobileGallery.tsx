@@ -7,7 +7,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface KineticMobileGalleryProps {
@@ -33,7 +32,6 @@ const TIERS: Tier[] = [
 export function KineticMobileGallery({ images, onSelect }: KineticMobileGalleryProps) {
   const count = images.length;
   const [t, setT] = useState(0.9);
-  const [isAuto, setIsAuto] = useState(true);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [scale, setScale] = useState(1);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -57,7 +55,6 @@ export function KineticMobileGallery({ images, onSelect }: KineticMobileGalleryP
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let id = 0;
@@ -70,7 +67,7 @@ export function KineticMobileGallery({ images, onSelect }: KineticMobileGalleryP
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [isAuto]);
+  }, []);
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = stageRef.current;
@@ -96,14 +93,6 @@ export function KineticMobileGallery({ images, onSelect }: KineticMobileGalleryP
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Hanging kinetic mobile · Move cursor to tilt
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Sway"}</span>
-        </button>
       </div>
 
       <div

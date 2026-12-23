@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, ChevronUp, Expand, Pause, Play } from "lucide-react";
+import { ChevronDown, ChevronUp, Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface WheelGalleryProps {
@@ -15,7 +15,6 @@ export function WheelGallery({ images, onSelect }: WheelGalleryProps) {
   const angleStep = 360 / count;
 
   const [angle, setAngle] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
   const [radius, setRadius] = useState(260);
 
   const dragRef = useRef({ active: false, startY: 0, startAngle: 0, moved: false });
@@ -33,7 +32,6 @@ export function WheelGallery({ images, onSelect }: WheelGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let id = 0;
@@ -48,7 +46,7 @@ export function WheelGallery({ images, onSelect }: WheelGalleryProps) {
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [isAuto]);
+  }, []);
 
   const frontIndex = ((Math.round(-angle / angleStep) % count) + count) % count;
   const frontImage = images[frontIndex];
@@ -63,14 +61,6 @@ export function WheelGallery({ images, onSelect }: WheelGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Vertical 3D Ferris wheel · Every frame stays upright
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Spin"}</span>
-        </button>
       </div>
 
       <div

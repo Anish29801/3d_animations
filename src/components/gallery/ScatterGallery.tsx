@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Expand, Grid2X2, Layers, Pause, Play, Shuffle, Sparkles } from "lucide-react";
+import { Expand, Grid2X2, Layers, Shuffle, Sparkles } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 type DeckMode = "scatter" | "stack" | "grid";
@@ -44,7 +44,6 @@ function seededJitter(seed: number, index: number) {
 export function ScatterGallery({ images, onSelect }: ScatterGalleryProps) {
   const [mode, setMode] = useState<DeckMode>("scatter");
   const [shuffleSeed, setShuffleSeed] = useState(0);
-  const [autoShuffle, setAutoShuffle] = useState(true);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [topCardId, setTopCardId] = useState<number | null>(null);
   const [stageWidth, setStageWidth] = useState(1100);
@@ -65,7 +64,7 @@ export function ScatterGallery({ images, onSelect }: ScatterGalleryProps) {
   }, [mode]);
 
   useEffect(() => {
-    if (!autoShuffle || hoverPaused || mode === "grid") return;
+    if (hoverPaused || mode === "grid") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -73,7 +72,7 @@ export function ScatterGallery({ images, onSelect }: ScatterGalleryProps) {
     }, 4500);
 
     return () => window.clearInterval(timer);
-  }, [autoShuffle, hoverPaused, mode]);
+  }, [hoverPaused, mode]);
 
   const placements = useMemo(() => {
     const isNarrow = stageWidth < 640;
@@ -158,17 +157,6 @@ export function ScatterGallery({ images, onSelect }: ScatterGalleryProps) {
             <Shuffle size={13} />
             <span>Shuffle</span>
           </button>
-
-          {mode !== "grid" && (
-            <button
-              type="button"
-              onClick={() => setAutoShuffle((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-            >
-              {autoShuffle ? <Pause size={13} /> : <Play size={13} />}
-              <span>{autoShuffle ? "Pause" : "Auto"}</span>
-            </button>
-          )}
         </div>
       </div>
 

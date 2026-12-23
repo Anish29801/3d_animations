@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface SplitFlapGalleryProps {
@@ -17,17 +16,16 @@ const FLAP_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export function SplitFlapGallery({ images, onSelect }: SplitFlapGalleryProps) {
   const count = images.length;
   const [offset, setOffset] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
 
   useEffect(() => {
-    if (!isAuto || count === 0) return;
+    if (count === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setOffset((prev) => (prev + 1) % count);
     }, 2600);
     return () => window.clearInterval(timer);
-  }, [isAuto, count]);
+  }, [count]);
 
   if (count === 0) return null;
 
@@ -37,14 +35,6 @@ export function SplitFlapGallery({ images, onSelect }: SplitFlapGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Split-flap departure board · Flaps cascade every 2.6 seconds
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Resume"}</span>
-        </button>
       </div>
 
       {/* Literal dark palette: the board stays a dark departure board in both themes. */}

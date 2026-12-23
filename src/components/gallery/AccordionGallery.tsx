@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Expand, Pause, Play } from "lucide-react";
+import { Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface AccordionGalleryProps {
@@ -13,7 +13,6 @@ interface AccordionGalleryProps {
 export function AccordionGallery({ images, onSelect }: AccordionGalleryProps) {
   const [activeTop, setActiveTop] = useState(0);
   const [activeBottom, setActiveBottom] = useState(3);
-  const [autoWave, setAutoWave] = useState(true);
   const [hoverPaused, setHoverPaused] = useState(false);
 
   const midpoint = Math.ceil(images.length / 2);
@@ -21,7 +20,7 @@ export function AccordionGallery({ images, onSelect }: AccordionGalleryProps) {
   const bottomRow = images.slice(midpoint);
 
   useEffect(() => {
-    if (!autoWave || hoverPaused) return;
+    if (hoverPaused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -30,7 +29,7 @@ export function AccordionGallery({ images, onSelect }: AccordionGalleryProps) {
     }, 2200);
 
     return () => window.clearInterval(timer);
-  }, [autoWave, hoverPaused, topRow.length, bottomRow.length]);
+  }, [hoverPaused, topRow.length, bottomRow.length]);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -38,14 +37,6 @@ export function AccordionGallery({ images, onSelect }: AccordionGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Animated wave strips · Hover or tap any panel to hold & open
         </p>
-        <button
-          type="button"
-          onClick={() => setAutoWave((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {autoWave ? <Pause size={13} /> : <Play size={13} />}
-          <span>{autoWave ? "Pause wave" : "Auto-wave"}</span>
-        </button>
       </div>
 
       <div

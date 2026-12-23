@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface SpotlightGalleryProps {
@@ -15,20 +15,18 @@ const SLIDE_MS = 4200;
 
 export function SpotlightGallery({ images, onSelect }: SpotlightGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
 
   const count = images.length;
   const active = images[activeIndex];
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % count);
     }, SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [isAuto, count]);
+  }, [count]);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -50,7 +48,7 @@ export function SpotlightGallery({ images, onSelect }: SpotlightGalleryProps) {
             >
               <motion.div
                 initial={{ scale: 1 }}
-                animate={{ scale: isAuto ? 1.05 : 1 }}
+                animate={{ scale: 1.05 }}
                 transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
                 className="flex h-full w-full items-center justify-center"
               >
@@ -75,16 +73,14 @@ export function SpotlightGallery({ images, onSelect }: SpotlightGalleryProps) {
 
         {/* Animated progress hairline */}
         <div className="h-[2px] w-full bg-neutral-100">
-          {isAuto && (
-            <motion.div
-              key={activeIndex}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
-              style={{ transformOrigin: "left center" }}
-              className="h-full w-full bg-neutral-900"
-            />
-          )}
+          <motion.div
+            key={activeIndex}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
+            style={{ transformOrigin: "left center" }}
+            className="h-full w-full bg-neutral-900"
+          />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3.5 sm:px-6">
@@ -115,14 +111,6 @@ export function SpotlightGallery({ images, onSelect }: SpotlightGalleryProps) {
               className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 text-neutral-700 transition hover:border-neutral-400"
             >
               <ChevronRight size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsAuto((prev) => !prev)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-neutral-200 px-3 text-xs font-medium text-neutral-700 transition hover:border-neutral-400"
-            >
-              {isAuto ? <Pause size={12} /> : <Play size={12} />}
-              <span>{isAuto ? "Pause" : "Play"}</span>
             </button>
           </div>
         </div>

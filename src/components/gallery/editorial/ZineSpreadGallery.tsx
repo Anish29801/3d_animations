@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface ZineSpreadGalleryProps {
@@ -16,17 +16,15 @@ export function ZineSpreadGallery({ images, onSelect }: ZineSpreadGalleryProps) 
   const spreadCount = Math.max(1, Math.ceil(count / 2));
 
   const [spread, setSpread] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setSpread((prev) => (prev + 1) % spreadCount);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [isAuto, spreadCount]);
+  }, [spreadCount]);
 
   const goTo = (index: number) => setSpread(((index % spreadCount) + spreadCount) % spreadCount);
   const next = () => goTo(spread + 1);
@@ -40,14 +38,6 @@ export function ZineSpreadGallery({ images, onSelect }: ZineSpreadGalleryProps) 
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Editorial zine spread · Flat spreads turn every 4.2 seconds
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((wasAuto) => !wasAuto)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Resume"}</span>
-        </button>
       </div>
 
       <div className="overflow-hidden rounded-3xl border border-neutral-200/80 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.08)]">

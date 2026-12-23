@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface FrontPageGalleryProps {
@@ -16,19 +15,18 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function FrontPageGallery({ images, onSelect }: FrontPageGalleryProps) {
   const [edition, setEdition] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
 
   const count = images.length;
 
   useEffect(() => {
-    if (!isAuto || count === 0) return;
+    if (count === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setEdition((prev) => (prev + 1) % count);
     }, ROLL_MS);
     return () => window.clearInterval(timer);
-  }, [isAuto, count]);
+  }, [count]);
 
   if (count === 0) return null;
 
@@ -51,27 +49,17 @@ export function FrontPageGallery({ images, onSelect }: FrontPageGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Newspaper front page · A new edition every few seconds
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Resume"}</span>
-        </button>
       </div>
 
       <article className="relative overflow-hidden rounded-3xl border border-neutral-200 bg-white p-5 text-neutral-900 shadow-[0_24px_60px_rgba(15,23,42,0.08)] sm:p-8 lg:p-10">
         <div className="absolute inset-x-0 top-0 h-[3px] bg-neutral-100" aria-hidden="true">
-          {isAuto && (
-            <motion.span
-              key={edition}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: ROLL_MS / 1000, ease: "linear" }}
-              className="block h-full w-full origin-left bg-neutral-900"
-            />
-          )}
+          <motion.span
+            key={edition}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: ROLL_MS / 1000, ease: "linear" }}
+            className="block h-full w-full origin-left bg-neutral-900"
+          />
         </div>
 
         {/* Masthead */}

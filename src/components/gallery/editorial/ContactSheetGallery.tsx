@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Pause, Play, Shuffle } from "lucide-react";
+import { Shuffle } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 type SortMode = "order" | "orientation" | "shuffled";
@@ -17,17 +17,15 @@ export function ContactSheetGallery({ images, onSelect }: ContactSheetGalleryPro
   const [sortMode, setSortMode] = useState<SortMode>("order");
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [scanIndex, setScanIndex] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setScanIndex((prev) => (prev + 1) % images.length);
     }, 1150);
     return () => window.clearInterval(timer);
-  }, [isAuto, images.length]);
+  }, [images.length]);
 
   const ordered = useMemo(() => {
     const entries = images.map((image, originalIndex) => ({ image, originalIndex }));
@@ -81,14 +79,6 @@ export function ContactSheetGallery({ images, onSelect }: ContactSheetGalleryPro
           >
             <Shuffle size={13} />
             <span>Shuffle</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsAuto((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400"
-          >
-            {isAuto ? <Pause size={13} /> : <Play size={13} />}
-            <span>{isAuto ? "Pause scan" : "Auto scan"}</span>
           </button>
         </div>
       </div>

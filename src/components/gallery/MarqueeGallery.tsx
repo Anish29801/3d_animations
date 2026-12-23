@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface MarqueeGalleryProps {
@@ -12,8 +10,6 @@ interface MarqueeGalleryProps {
 }
 
 export function MarqueeGallery({ images, onSelect }: MarqueeGalleryProps) {
-  const [isPaused, setIsPaused] = useState(false);
-
   const midpoint = Math.ceil(images.length / 2);
   const topRow = images.slice(0, midpoint);
   const bottomRow = images.slice(midpoint);
@@ -24,14 +20,6 @@ export function MarqueeGallery({ images, onSelect }: MarqueeGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Hover any ribbon to pause · Click any frame to expand
         </p>
-        <button
-          type="button"
-          onClick={() => setIsPaused((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isPaused ? <Play size={13} /> : <Pause size={13} />}
-          <span>{isPaused ? "Resume" : "Pause"}</span>
-        </button>
       </div>
 
       <div className="space-y-4 sm:space-y-5">
@@ -41,7 +29,6 @@ export function MarqueeGallery({ images, onSelect }: MarqueeGalleryProps) {
           totalCount={images.length}
           direction="left"
           durationSec={38}
-          isPaused={isPaused}
           onSelect={onSelect}
         />
         <MarqueeRow
@@ -50,7 +37,6 @@ export function MarqueeGallery({ images, onSelect }: MarqueeGalleryProps) {
           totalCount={images.length}
           direction="right"
           durationSec={42}
-          isPaused={isPaused}
           onSelect={onSelect}
         />
       </div>
@@ -64,7 +50,6 @@ interface MarqueeRowProps {
   totalCount: number;
   direction: "left" | "right";
   durationSec: number;
-  isPaused: boolean;
   onSelect: (index: number) => void;
 }
 
@@ -74,7 +59,6 @@ function MarqueeRow({
   totalCount,
   direction,
   durationSec,
-  isPaused,
   onSelect,
 }: MarqueeRowProps) {
   const repeated = [0, 1];
@@ -84,7 +68,7 @@ function MarqueeRow({
       <div
         className={`marquee-track flex w-max ${
           direction === "left" ? "marquee-left" : "marquee-right"
-        } ${isPaused ? "marquee-paused" : ""}`}
+        }`}
         style={{ animationDuration: `${durationSec}s` }}
       >
         {repeated.map((copyIndex) => (

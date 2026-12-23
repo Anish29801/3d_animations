@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Expand, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface OrbitGalleryProps {
@@ -16,7 +16,6 @@ export function OrbitGallery({ images, onSelect }: OrbitGalleryProps) {
 
   const [rotation, setRotation] = useState(0);
   const [tilt, setTilt] = useState(-4);
-  const [isAuto, setIsAuto] = useState(true);
   const [radius, setRadius] = useState(460);
 
   const dragRef = useRef<{
@@ -67,7 +66,7 @@ export function OrbitGallery({ images, onSelect }: OrbitGalleryProps) {
         if (Math.abs(dragRef.current.velocity) > 0.4) {
           setRotation((prev) => prev + dragRef.current.velocity * delta);
           dragRef.current.velocity *= 0.94;
-        } else if (isAuto) {
+        } else {
           setRotation((prev) => prev - delta * 9.5);
         }
       }
@@ -77,7 +76,7 @@ export function OrbitGallery({ images, onSelect }: OrbitGalleryProps) {
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [isAuto]);
+  }, []);
 
   const normalizedFrontIndex =
     ((Math.round(-rotation / angleStep) % count) + count) % count;
@@ -237,15 +236,6 @@ export function OrbitGallery({ images, onSelect }: OrbitGalleryProps) {
           className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-xs transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
         >
           <ChevronRight size={18} />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Spin"}</span>
         </button>
       </div>
     </div>

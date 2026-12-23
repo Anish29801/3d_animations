@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface RisingBubblesGalleryProps {
@@ -44,15 +43,9 @@ export function RisingBubblesGallery({
   const itemsRef = useRef<RisingItem[]>([]);
   const hoveredRef = useRef<number | null>(null);
   const windRef = useRef(0);
-  const pausedRef = useRef(false);
   const speedModeRef = useRef<keyof typeof SPEED_MULT>("normal");
 
-  const [isPaused, setIsPaused] = useState(false);
   const [speedMode, setSpeedMode] = useState<keyof typeof SPEED_MULT>("normal");
-
-  useEffect(() => {
-    pausedRef.current = isPaused;
-  }, [isPaused]);
 
   useEffect(() => {
     speedModeRef.current = speedMode;
@@ -102,7 +95,7 @@ export function RisingBubblesGallery({
           if (!el) continue;
 
           const isHovered = hoveredRef.current === i;
-          if (!pausedRef.current && !isHovered) {
+          if (!isHovered) {
             item.y -= item.speed * dt * mult;
             if (item.y + item.size < -20) {
               item.y = h + item.size * 0.4;
@@ -155,15 +148,6 @@ export function RisingBubblesGallery({
               </button>
             ))}
           </div>
-
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400"
-          >
-            {isPaused ? <Play size={13} /> : <Pause size={13} />}
-            <span>{isPaused ? "Rise" : "Pause"}</span>
-          </button>
         </div>
       </div>
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Pause, Play, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface CollidingBubblesGalleryProps {
@@ -79,9 +79,7 @@ export function CollidingBubblesGallery({
     moved: boolean;
   } | null>(null);
   const hoveredRef = useRef<number | null>(null);
-  const pausedRef = useRef(false);
 
-  const [isPaused, setIsPaused] = useState(false);
   const [collisions, setCollisions] = useState(0);
   const [stageHeight, setStageHeight] = useState(680);
 
@@ -102,10 +100,6 @@ export function CollidingBubblesGallery({
         : `inset -10px -12px 24px rgba(15,23,42,0.08), inset 10px 10px 22px rgba(255,255,255,0.95), 0 16px 34px rgba(15,23,42,0.12)`;
     }
   }, []);
-
-  useEffect(() => {
-    pausedRef.current = isPaused;
-  }, [isPaused]);
 
   useEffect(() => {
     const init = () => {
@@ -135,7 +129,7 @@ export function CollidingBubblesGallery({
       const stage = stageRef.current;
       const list = statesRef.current;
 
-      if (stage && list.length > 0 && !pausedRef.current) {
+      if (stage && list.length > 0) {
         const w = stage.clientWidth;
         const h = stage.clientHeight;
 
@@ -280,15 +274,6 @@ export function CollidingBubblesGallery({
           >
             <Sparkles size={13} />
             <span>Burst</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400"
-          >
-            {isPaused ? <Play size={13} /> : <Pause size={13} />}
-            <span>{isPaused ? "Resume" : "Pause"}</span>
           </button>
         </div>
       </div>

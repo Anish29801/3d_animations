@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Expand, Pause, Play } from "lucide-react";
+import { Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface OrigamiGalleryProps {
@@ -12,7 +12,6 @@ interface OrigamiGalleryProps {
 
 export function OrigamiGallery({ images, onSelect }: OrigamiGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(2);
-  const [isAuto, setIsAuto] = useState(true);
   const [hoverPaused, setHoverPaused] = useState(false);
 
   const midpoint = Math.ceil(images.length / 2);
@@ -20,14 +19,14 @@ export function OrigamiGallery({ images, onSelect }: OrigamiGalleryProps) {
   const bottomRow = images.slice(midpoint);
 
   useEffect(() => {
-    if (!isAuto || hoverPaused) return;
+    if (hoverPaused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % images.length);
     }, 2200);
     return () => window.clearInterval(timer);
-  }, [isAuto, hoverPaused, images.length]);
+  }, [hoverPaused, images.length]);
 
   const renderScreen = (items: GalleryImage[], offset: number) => (
     <div
@@ -95,14 +94,6 @@ export function OrigamiGallery({ images, onSelect }: OrigamiGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Hinged zig-zag 3D folding screen · Hover or tap to flatten panel
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Auto-fold"}</span>
-        </button>
       </div>
 
       {renderScreen(topRow, 0)}

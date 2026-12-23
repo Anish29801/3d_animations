@@ -8,7 +8,6 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface ConstellationGalleryProps {
@@ -111,14 +110,12 @@ export function ConstellationGallery({
   const count = Math.min(images.length, MAX_MEDALLIONS);
   const seeds = useMemo(() => createSeeds(count), [count]);
 
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const medallionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const pausedRef = useRef(false);
   const hoveredRef = useRef<number | null>(null);
   const reducedRef = useRef(false);
   const pointerRef = useRef({ x: 0, y: 0, inside: false });
@@ -330,7 +327,6 @@ export function ConstellationGallery({
 
       if (w > 1 && h > 1) {
         const pointer = pointerRef.current;
-        const pausedNow = pausedRef.current;
         const hoveredIndex = hoveredRef.current;
         const ease = 1 - Math.exp(-dt * 10);
 
@@ -338,15 +334,12 @@ export function ConstellationGallery({
           const node = nodes[i];
           const { minX, maxX, minY, maxY } = boundsFor(node, w, h);
 
-          // Auto drift pauses with the pill; pointer reactions keep going.
-          if (!pausedNow) {
-            node.x += node.vx * dt;
-            node.y += node.vy * dt;
-            if (node.x < minX) node.x = maxX;
-            else if (node.x > maxX) node.x = minX;
-            if (node.y < minY) node.y = maxY;
-            else if (node.y > maxY) node.y = minY;
-          }
+          node.x += node.vx * dt;
+          node.y += node.vy * dt;
+          if (node.x < minX) node.x = maxX;
+          else if (node.x > maxX) node.x = minX;
+          if (node.y < minY) node.y = maxY;
+          else if (node.y > maxY) node.y = minY;
 
           // Gentle cursor repulsion; the hovered medallion is spared so its
           // label never slips out from under the pointer.
@@ -445,12 +438,6 @@ export function ConstellationGallery({
     setHovered((current) => (current === index ? null : current));
   };
 
-  const togglePaused = () => {
-    const next = !pausedRef.current;
-    pausedRef.current = next;
-    setPaused(next);
-  };
-
   const medallions = images.slice(0, count);
   const activeHovered = hovered !== null && hovered < count ? hovered : null;
 
@@ -465,18 +452,6 @@ export function ConstellationGallery({
             Hover to pull the constellation — click any medallion to open.
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={togglePaused}
-          aria-label={
-            paused ? "Play constellation drift" : "Pause constellation drift"
-          }
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {paused ? <Play size={14} /> : <Pause size={14} />}
-          <span>{paused ? "Play" : "Pause"}</span>
-        </button>
       </div>
 
       <div

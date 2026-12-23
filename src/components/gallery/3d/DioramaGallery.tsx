@@ -8,7 +8,6 @@ import {
 } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface DioramaGalleryProps {
@@ -41,7 +40,6 @@ const LAYERS: Layer[] = [
 export function DioramaGallery({ images, onSelect }: DioramaGalleryProps) {
   const count = images.length;
   const [focus, setFocus] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [t, setT] = useState(0.4);
   const [scale, setScale] = useState(1);
@@ -66,7 +64,6 @@ export function DioramaGallery({ images, onSelect }: DioramaGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let id = 0;
@@ -79,17 +76,17 @@ export function DioramaGallery({ images, onSelect }: DioramaGalleryProps) {
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [isAuto]);
+  }, []);
 
   useEffect(() => {
-    if (!isAuto || count === 0) return;
+    if (count === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const interval = window.setInterval(() => {
       setFocus((prev) => (prev + 1) % count);
     }, 3200);
     return () => window.clearInterval(interval);
-  }, [isAuto, count]);
+  }, [count]);
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = stageRef.current;
@@ -116,14 +113,6 @@ export function DioramaGallery({ images, onSelect }: DioramaGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Layered 3D depth diorama · Move cursor to look around
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Resume"}</span>
-        </button>
       </div>
 
       <div

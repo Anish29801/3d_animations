@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface StackGalleryProps {
@@ -14,7 +14,6 @@ interface StackGalleryProps {
 export function StackGallery({ images, onSelect }: StackGalleryProps) {
   const count = images.length;
   const [front, setFront] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
@@ -26,14 +25,14 @@ export function StackGallery({ images, onSelect }: StackGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto || count === 0) return;
+    if (count === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setFront((prev) => (prev + 1) % count);
     }, 1900);
     return () => window.clearInterval(timer);
-  }, [isAuto, count]);
+  }, [count]);
 
   if (count === 0) return null;
 
@@ -47,14 +46,6 @@ export function StackGallery({ images, onSelect }: StackGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           3D stack shuffle · Front card deals to the back
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((value) => !value)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Resume"}</span>
-        </button>
       </div>
 
       <div

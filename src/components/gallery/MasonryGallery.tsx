@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Expand, Pause, Play } from "lucide-react";
+import { Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface MasonryGalleryProps {
@@ -37,7 +37,6 @@ const CARD_TINTS = [
 ];
 
 export function MasonryGallery({ images, onSelect }: MasonryGalleryProps) {
-  const [floating, setFloating] = useState(true);
   const [colCount, setColCount] = useState(4);
 
   useEffect(() => {
@@ -86,14 +85,6 @@ export function MasonryGallery({ images, onSelect }: MasonryGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Balanced staggered waterfall · Uncropped studio framing & live float
         </p>
-        <button
-          type="button"
-          onClick={() => setFloating((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {floating ? <Pause size={13} /> : <Play size={13} />}
-          <span>{floating ? "Pause float" : "Resume float"}</span>
-        </button>
       </div>
 
       <div className="flex items-start gap-4 sm:gap-5">
@@ -110,7 +101,7 @@ export function MasonryGallery({ images, onSelect }: MasonryGalleryProps) {
               return (
                 <div
                   key={image.id}
-                  className={`gallery-float ${floating ? "" : "gallery-float-paused"}`}
+                  className="gallery-float"
                   style={{
                     animationDuration: `${5 + ((colIdx + index) % 3) * 0.9}s`,
                     animationDelay: `${-((colIdx * 1.1) + index * 0.45)}s`,

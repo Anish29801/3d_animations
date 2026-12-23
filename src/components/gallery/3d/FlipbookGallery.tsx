@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface FlipbookGalleryProps {
@@ -19,7 +19,6 @@ export function FlipbookGallery({ images, onSelect }: FlipbookGalleryProps) {
     to: number;
     dir: 1 | -1;
   } | null>(null);
-  const [isAuto, setIsAuto] = useState(true);
   const pageRef = useRef(0);
   const isFlippingRef = useRef(false);
   const flipTimerRef = useRef<number | null>(null);
@@ -49,7 +48,6 @@ export function FlipbookGallery({ images, onSelect }: FlipbookGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -67,7 +65,7 @@ export function FlipbookGallery({ images, onSelect }: FlipbookGalleryProps) {
     }, 3000);
 
     return () => window.clearInterval(timer);
-  }, [isAuto, count]);
+  }, [count]);
 
   const currentImg = images[page];
   const prevImg = images[(page - 1 + count) % count];
@@ -79,14 +77,6 @@ export function FlipbookGallery({ images, onSelect }: FlipbookGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Centered 3D artbook spread · Click right page to expand or turn
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Auto-flip"}</span>
-        </button>
       </div>
 
       {/* Desktop Open Two-Page Spread */}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Expand, Pause, Play } from "lucide-react";
+import { Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface IndexListGalleryProps {
@@ -13,25 +13,24 @@ interface IndexListGalleryProps {
 
 export function IndexListGallery({ images, onSelect }: IndexListGalleryProps) {
   const [active, setActive] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   const count = images.length;
 
   useEffect(() => {
-    if (!isAuto || count === 0 || hoverIndex !== null) return;
+    if (count === 0 || hoverIndex !== null) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
       setActive((prev) => (prev + 1) % count);
     }, 1600);
     return () => window.clearInterval(timer);
-  }, [isAuto, count, hoverIndex]);
+  }, [count, hoverIndex]);
 
   if (count === 0) return null;
 
   const activeImage = images[active];
-  const sweepRunning = isAuto && hoverIndex === null;
+  const sweepRunning = hoverIndex === null;
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
@@ -39,15 +38,6 @@ export function IndexListGallery({ images, onSelect }: IndexListGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Editorial index · Hover to preview, click to open
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          aria-pressed={!isAuto}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Resume"}</span>
-        </button>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">

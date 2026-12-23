@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Expand, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface CubeGalleryProps {
@@ -12,7 +12,6 @@ interface CubeGalleryProps {
 
 export function CubeGallery({ images, onSelect }: CubeGalleryProps) {
   const [rot, setRot] = useState({ x: -12, y: -24 });
-  const [isAuto, setIsAuto] = useState(true);
   const [baseIndex, setBaseIndex] = useState(0);
   const [cubeSize, setCubeSize] = useState(300);
 
@@ -31,7 +30,6 @@ export function CubeGallery({ images, onSelect }: CubeGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let id = 0;
@@ -49,16 +47,15 @@ export function CubeGallery({ images, onSelect }: CubeGalleryProps) {
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [isAuto]);
+  }, []);
 
   // Cycle face assignments smoothly every 6 seconds so all 14 images rotate onto the cube
   useEffect(() => {
-    if (!isAuto) return;
     const timer = window.setInterval(() => {
       setBaseIndex((prev) => (prev + 1) % images.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [isAuto, images.length]);
+  }, [images.length]);
 
   const half = cubeSize / 2;
   const faces = [
@@ -78,14 +75,6 @@ export function CubeGallery({ images, onSelect }: CubeGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Drag in any direction to tumble cube · Cycles all 14 images
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Spin"}</span>
-        </button>
       </div>
 
       <div

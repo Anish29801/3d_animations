@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
 import type { GalleryImage } from "@/types/gallery";
 
 interface CoasterGalleryProps {
@@ -48,7 +47,6 @@ function trackPoint(uRad: number, dims: Dims): TrackPoint {
 export function CoasterGallery({ images, onSelect }: CoasterGalleryProps) {
   const count = images.length;
   const [phase, setPhase] = useState(0);
-  const [isAuto, setIsAuto] = useState(true);
   const [dims, setDims] = useState<Dims>(DESKTOP_DIMS);
 
   const dragRef = useRef({ active: false, startX: 0, startPhase: 0, moved: false });
@@ -69,7 +67,6 @@ export function CoasterGallery({ images, onSelect }: CoasterGalleryProps) {
   }, []);
 
   useEffect(() => {
-    if (!isAuto) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let id = 0;
@@ -84,7 +81,7 @@ export function CoasterGallery({ images, onSelect }: CoasterGalleryProps) {
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [isAuto]);
+  }, []);
 
   const trackLift = dims.cardH * 0.3;
 
@@ -105,14 +102,6 @@ export function CoasterGallery({ images, onSelect }: CoasterGalleryProps) {
         <p className="text-xs font-medium tracking-wide text-neutral-400 uppercase">
           Looping 3D coaster rail · Drag to scrub the loop
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuto((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition hover:border-neutral-400 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-        >
-          {isAuto ? <Pause size={13} /> : <Play size={13} />}
-          <span>{isAuto ? "Pause" : "Play"}</span>
-        </button>
       </div>
 
       <div
